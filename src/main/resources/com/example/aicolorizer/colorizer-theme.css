@@ -1,0 +1,380 @@
+/* Snow and Sky Blue Theme */
+
+/* ===== Color Variables ===== */
+/* Snow White Colors */
+.root {
+    -snow-white: #F8F9FA;
+    -snow-white-pure: #FFFFFF;
+
+    /* Sky Blue Colors */
+    -sky-blue-light: #87CEEB;
+    -sky-blue-medium: #5DB3D8;
+    -sky-blue-dark: #4A90D9;
+    -sky-blue-accent: #2E5C8A;
+
+    /* Light Blue */
+    -light-blue-bg: #E8F4F8;
+    -light-blue-border: #D0E8F2;
+
+    /* Text Colors */
+    -text-dark: #2C3E50;
+    -text-light: #FFFFFF;
+}
+
+/* ===== VBox & HBox ===== */
+.root {
+    -fx-background-color: -snow-white;
+}
+
+VBox, HBox {
+    -fx-padding: 0;
+}
+
+/* ===== Title Bar ===== */
+#titleLabel {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-dark;
+}
+
+/* ===== Buttons ===== */
+Button {
+    -fx-padding: 8 15;
+    -fx-font-size: 12;
+    -fx-background-color: -sky-blue-medium;
+    -fx-text-fill: -text-light;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+Button:hover {
+    -fx-background-color: -sky-blue-dark;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+Button:pressed {
+    -fx-background-color: -sky-blue-accent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 2, 0, 0, 1);
+}
+
+Button:disabled {
+    -fx-background-color: #CCCCCC;
+    -fx-text-fill: #888888;
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+/* Green button for apply */
+Button:id-contains("applyEditsButton") {
+    -fx-text-fill: #27AE60;
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #27AE60;
+    -fx-border-width: 2;
+}
+
+Button:id-contains("applyEditsButton"):hover {
+    -fx-background-color: #D4EDDA;
+}
+
+/* Red button for discard */
+Button:id-contains("discardEditsButton") {
+    -fx-text-fill: #E74C3C;
+    -fx-background-color: #FEF5F5;
+    -fx-border-color: #E74C3C;
+    -fx-border-width: 2;
+}
+
+Button:id-contains("discardEditsButton"):hover {
+    -fx-background-color: #F8D7DA;
+}
+
+/* ===== Labels ===== */
+Label {
+    -fx-text-fill: -text-dark;
+    -fx-font-size: 12;
+}
+
+Label:id-contains("Label") {
+    -fx-text-fill: -text-dark;
+}
+
+/* ===== Sliders ===== */
+Slider {
+    -fx-padding: 5;
+}
+
+Slider:id-contains("Slider") .thumb {
+    -fx-background-color: -sky-blue-dark;
+}
+
+Slider:id-contains("Slider") .track {
+    -fx-background-color: -light-blue-bg;
+}
+
+/* ===== ComboBox ===== */
+ComboBox {
+    -fx-border-color: -light-blue-border;
+    -fx-border-radius: 4;
+    -fx-background-color: -snow-white-pure;
+    -fx-text-fill: -text-dark;
+    -fx-padding: 5;
+}
+
+ComboBox:focused {
+    -fx-border-color: -sky-blue-medium;
+    -fx-border-width: 2;
+}
+
+/* ===== ColorPicker ===== */
+ColorPicker {
+    -fx-border-color: -light-blue-border;
+    -fx-border-radius: 4;
+    -fx-background-color: -snow-white-pure;
+    -fx-padding: 5;
+}
+
+ColorPicker:focused {
+    -fx-border-color: -sky-blue-medium;
+    -fx-border-width: 2;
+}
+
+/* ===== TextArea ===== */
+TextArea {
+    -fx-control-inner-background: -light-blue-bg;
+    -fx-font-family: 'Consolas';
+    -fx-font-size: 10;
+    -fx-text-fill: -text-dark;
+    -fx-border-color: -light-blue-border;
+}
+
+TextArea:focused {
+    -fx-border-color: -sky-blue-medium;
+    -fx-border-width: 2;
+}
+
+/* ===== ScrollPane ===== */
+ScrollPane {
+    -fx-border-color: -light-blue-border;
+    -fx-padding: 0;
+    -fx-background-color: -snow-white-pure;
+}
+
+ScrollPane:focused {
+    -fx-border-color: -sky-blue-medium;
+    -fx-border-width: 2;
+}
+
+.scroll-bar {
+    -fx-background-color: -light-blue-bg;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: -sky-blue-light;
+    -fx-padding: 5;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -sky-blue-medium;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: -sky-blue-light;
+    -fx-padding: 5;
+}
+
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: -sky-blue-medium;
+}
+
+/* ===== ProgressBar ===== */
+ProgressBar {
+    -fx-accent: -sky-blue-medium;
+    -fx-border-color: -light-blue-border;
+}
+
+ProgressBar .bar {
+    -fx-background-color: -sky-blue-medium;
+}
+
+/* ===== Separator ===== */
+Separator {
+    -fx-border-color: -light-blue-border;
+}
+
+Separator:vertical {
+    -fx-padding: 0 3 0 3;
+}
+
+/* ===== TabPane & Tabs ===== */
+TabPane {
+    -fx-border-color: -light-blue-border;
+    -fx-tab-min-width: 120;
+}
+
+Tab {
+    -fx-text-fill: -text-dark;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-background-color: -light-blue-bg;
+    -fx-border-color: -light-blue-border;
+}
+
+Tab:selected {
+    -fx-background-color: -sky-blue-light;
+    -fx-border-color: -sky-blue-medium;
+    -fx-border-width: 0 0 3 0;
+}
+
+Tab .tab-label {
+    -fx-text-fill: -text-dark;
+}
+
+/* ===== TitledPane ===== */
+TitledPane {
+    -fx-text-fill: -text-dark;
+    -fx-font-weight: bold;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+TitledPane .title {
+    -fx-background-color: -light-blue-bg;
+    -fx-padding: 10;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+TitledPane:expanded .title {
+    -fx-background-color: -sky-blue-light;
+}
+
+TitledPane .content {
+    -fx-background-color: -snow-white-pure;
+    -fx-padding: 10;
+}
+
+/* ===== ListView ===== */
+ListView {
+    -fx-background-color: -light-blue-bg;
+    -fx-border-color: -light-blue-border;
+    -fx-font-size: 11;
+}
+
+ListView .list-cell {
+    -fx-background-color: -snow-white-pure;
+    -fx-text-fill: -text-dark;
+    -fx-padding: 5;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+ListView .list-cell:filled:selected {
+    -fx-background-color: -sky-blue-light;
+    -fx-text-fill: -text-dark;
+}
+
+/* ===== BorderPane ===== */
+BorderPane {
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 1;
+}
+
+/* ===== Canvas ===== */
+Canvas {
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+}
+
+/* ===== ImageView ===== */
+ImageView {
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 1;
+}
+
+/* ===== Context Menus & Dialogs ===== */
+.context-menu {
+    -fx-background-color: -snow-white-pure;
+    -fx-border-color: -light-blue-border;
+}
+
+.menu-item {
+    -fx-text-fill: -text-dark;
+}
+
+.menu-item:focused {
+    -fx-background-color: -light-blue-bg;
+}
+
+/* ===== Spinner ===== */
+Spinner {
+    -fx-border-color: -light-blue-border;
+    -fx-border-radius: 4;
+}
+
+Spinner .increment-arrow-button,
+Spinner .decrement-arrow-button {
+    -fx-background-color: -light-blue-bg;
+}
+
+Spinner .increment-arrow-button:hover,
+Spinner .decrement-arrow-button:hover {
+    -fx-background-color: -sky-blue-light;
+}
+
+/* ===== StackPane ===== */
+StackPane {
+    -fx-background-color: -snow-white-pure;
+}
+
+/* ===== Padding & Spacing ===== */
+.h-box-padding {
+    -fx-padding: 10;
+}
+
+.v-box-padding {
+    -fx-padding: 10;
+}
+
+/* ===== Theme-specific Styles ===== */
+.title-bar {
+    -fx-background-color: -sky-blue-medium;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 15;
+}
+
+.main-toolbar {
+    -fx-background-color: -light-blue-bg;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10;
+}
+
+.status-bar {
+    -fx-background-color: -snow-white-pure;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 15;
+}
+
+.left-panel {
+    -fx-background-color: -snow-white;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 1 0 0;
+}
+
+.center-panel {
+    -fx-background-color: -light-blue-bg;
+    -fx-border-color: -light-blue-border;
+}
+
+.right-panel {
+    -fx-background-color: -snow-white;
+    -fx-border-color: -light-blue-border;
+    -fx-border-width: 0 0 0 1;
+}

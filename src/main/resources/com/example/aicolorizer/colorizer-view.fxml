@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" prefHeight="900.0" prefWidth="1600.0" spacing="0.0"
+      xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.aicolorizer.ColorizerController"
+      stylesheets="@colorizer-theme.css">
+
+    <!-- 标题栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="title-bar">
+        <Label fx:id="titleLabel" text="🎨 AI Colorizer" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="configButton" onAction="#onConfigButtonClick" text="⚙️ 配置" />
+    </HBox>
+
+    <!-- 主工具栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="main-toolbar">
+        <Button fx:id="uploadButton" onAction="#onUploadButtonClick" text="📁 新建" />
+        <Button fx:id="exportButton" disable="true" onAction="#onExportButtonClick" text="💾 导出" />
+        <Separator orientation="VERTICAL" />
+        <Button fx:id="undoButton" disable="true" onAction="#onUndoButtonClick" text="↶ 撤销" />
+        <Button fx:id="redoButton" disable="true" onAction="#onRedoButtonClick" text="↷ 重做" />
+        <Separator orientation="VERTICAL" />
+        <Button fx:id="colorizeButton" disable="true" onAction="#onColorizeButtonClick" text="✨ AI上色" style="-fx-text-fill: #FF6B6B;" />
+        <Separator orientation="VERTICAL" />
+        <ComboBox fx:id="zoomComboBox" prefWidth="80" promptText="缩放" />
+        <Label fx:id="zoomLabel" text="100%" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="statusLabel" text="就绪" style="-fx-text-fill: #2C3E50;" />
+        <ProgressBar fx:id="progressBar" prefWidth="200" visible="false" />
+    </HBox>
+
+    <!-- 主内容区域 -->
+    <HBox spacing="0.0" VBox.vgrow="ALWAYS">
+        <!-- 左侧工具面板 -->
+        <ScrollPane fitToWidth="true" prefWidth="260" minWidth="220" maxWidth="350" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA;">
+            <VBox styleClass="left-panel" spacing="10" style="-fx-padding: 10;">
+                <!-- 绘图工具 -->
+                <TitledPane text="🎨 工具" expanded="true" collapsible="true">
+                    <VBox spacing="8" style="-fx-padding: 10;">
+                        <Button fx:id="brushButton" onAction="#onBrushButtonClick" text="🖌️ 画笔" prefWidth="200" />
+                        <Button fx:id="eraserButton" onAction="#onEraserButtonClick" text="🧹 橡皮" prefWidth="200" />
+                        <Button fx:id="clearCanvasButton" onAction="#onClearCanvasButtonClick" text="🗑️ 清空" prefWidth="200" />
+                    </VBox>
+                </TitledPane>
+
+                <!-- 颜色 -->
+                <TitledPane text="🎨 颜色" expanded="true" collapsible="true">
+                    <VBox spacing="8" style="-fx-padding: 10;">
+                        <ColorPicker fx:id="colorPickerButton" prefWidth="200" />
+                        <Label fx:id="colorHexLabel" text="#000000" style="-fx-text-alignment: center;" />
+                    </VBox>
+                </TitledPane>
+
+                <!-- 笔刷参数 -->
+                <TitledPane text="🖌️ 参数" expanded="true" collapsible="true">
+                    <VBox spacing="8" style="-fx-padding: 10;">
+                        <Label text="大小" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="brushSizeSlider" min="1" max="300" value="20" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brushSizeLabel" text="20px" minWidth="50" />
+                        </HBox>
+
+                        <Label text="硬度" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="brushHardnessSlider" min="0" max="100" value="50" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brushHardnessLabel" text="50%" minWidth="50" />
+                        </HBox>
+
+                        <Label text="流量" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="opacitySlider" min="0" max="100" value="100" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="opacityLabel" text="100%" minWidth="50" />
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <!-- 调整 -->
+                <TitledPane text="🎨 调整" expanded="false" collapsible="true">
+                    <VBox spacing="8" style="-fx-padding: 10;">
+                        <Label text="亮度" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="brightnessSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brightnessLabel" text="1.00" minWidth="50" />
+                        </HBox>
+
+                        <Label text="对比度" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="contrastSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="contrastLabel" text="1.00" minWidth="50" />
+                        </HBox>
+
+                        <Label text="饱和度" style="-fx-font-weight: bold;" />
+                        <HBox spacing="5">
+                            <Slider fx:id="saturationSlider" min="0.0" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="saturationLabel" text="1.00" minWidth="50" />
+                        </HBox>
+
+                        <Button text="🔄 重置" onAction="#onResetAdjustmentsButtonClick" />
+                    </VBox>
+                </TitledPane>
+
+                <Region VBox.vgrow="ALWAYS" />
+            </VBox>
+        </ScrollPane>
+
+        <!-- 中间画布区域 -->
+        <VBox spacing="0" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 8; -fx-background-color: #E8F4F8; -fx-border-width: 0 0 1 0; -fx-border-color: #D0E8F2;">
+                <Label fx:id="toolInfoLabel" text="选择工具开始绘图" style="-fx-font-weight: bold;" />
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <StackPane style="-fx-background-color: #FFFFFF; -fx-padding: 10;" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                <Canvas fx:id="editCanvas" width="1200" height="700" style="-fx-border-color: #D0E8F2; -fx-border-width: 2;" />
+            </StackPane>
+
+            <!-- AI 上色对比 -->
+            <TabPane fx:id="tabPane" prefHeight="180" tabClosingPolicy="UNAVAILABLE">
+                <Tab fx:id="colorizeTab" text="📋 AI 上色预览" closable="false">
+                    <VBox spacing="8" style="-fx-padding: 8;">
+                        <HBox spacing="15" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="原始绘图" style="-fx-font-weight: bold;" />
+                                <ScrollPane fitToWidth="false" fitToHeight="false" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                                    <ImageView fx:id="originalImageView" preserveRatio="true" />
+                                </ScrollPane>
+                            </VBox>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="AI 上色" style="-fx-font-weight: bold;" />
+                                <ScrollPane fitToWidth="false" fitToHeight="false" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                                    <ImageView fx:id="colorizedImageView" preserveRatio="true" />
+                                </ScrollPane>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+
+        <!-- 右侧信息面板 -->
+        <ScrollPane fitToWidth="true" prefWidth="240" minWidth="200" maxWidth="300" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA;">
+            <VBox styleClass="right-panel" spacing="10" style="-fx-padding: 10;">
+                <!-- 信息 -->
+                <TitledPane text="ℹ️ 信息" expanded="true" collapsible="true">
+                    <VBox spacing="6" style="-fx-padding: 10;">
+                        <Label text="坐标" style="-fx-font-weight: bold;" />
+                        <Label fx:id="mousePositionLabel" text="X: 0, Y: 0" />
+                    </VBox>
+                </TitledPane>
+
+                <!-- 日志 -->
+                <TitledPane text="📋 日志" expanded="true" collapsible="true">
+                    <TextArea fx:id="logArea" editable="false" prefHeight="200" wrapText="true" style="-fx-font-size: 10;" />
+                </TitledPane>
+
+                <Region VBox.vgrow="ALWAYS" />
+            </VBox>
+        </ScrollPane>
+    </HBox>
+
+</VBox>
