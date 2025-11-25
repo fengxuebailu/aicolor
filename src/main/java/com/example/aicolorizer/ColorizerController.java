@@ -82,6 +82,7 @@ public class ColorizerController {
 
     // === 工具栏按钮 ===
     @FXML private Button uploadButton;
+    @FXML private Button importButton;
     @FXML private Button colorizeButton;
     @FXML private Button exportButton;
     @FXML private Button undoButton;
@@ -496,6 +497,26 @@ public class ColorizerController {
 
         // 创建新的空白画布（1200x700）
         createBlankCanvas();
+    }
+
+    /**
+     * 导入图片按钮处理
+     */
+    @FXML
+    protected void onImportButtonClick() {
+        logger.info("Import button clicked");
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("选择线稿图片");
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("图片文件", "*.png", "*.jpg", "*.jpeg"),
+            new FileChooser.ExtensionFilter("所有文件", "*.*")
+        );
+
+        File selectedFile = fileChooser.showOpenDialog(importButton.getScene().getWindow());
+        if (selectedFile != null) {
+            loadImageFile(selectedFile);
+        }
     }
 
     /**
