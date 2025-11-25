@@ -16,8 +16,10 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         logger.info("Starting AI Colorizer Application");
 
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("colorizer-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1200, 800);
+        // 使用新的简化版本
+        String fxmlFile = "colorizer-view-v2.fxml";
+        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource(fxmlFile));
+        Scene scene = new Scene(fxmlLoader.load(), 1400, 900);
 
         stage.setTitle("AI Anime Line Art Colorizer - Professional Edition");
         stage.setScene(scene);

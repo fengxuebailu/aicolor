@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.aicolorizer.ColorizerControllerV2"
+            stylesheets="@colorizer-theme.css">
+
+    <!-- 顶部菜单栏 -->
+    <top>
+        <VBox style="-fx-background-color: #5DB3D8; -fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="🎨 AI 线稿着色工具" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="configButton" onAction="#onConfigButtonClick" text="⚙️ 配置" style="-fx-padding: 8 15;" />
+            </HBox>
+
+            <!-- 工具栏 -->
+            <HBox spacing="8" style="-fx-padding: 10 0 0 0;" alignment="CENTER_LEFT">
+                <Button fx:id="importButton" onAction="#onImportButtonClick" text="📂 导入线稿" style="-fx-padding: 8 15; -fx-font-size: 12;" />
+                <Separator orientation="VERTICAL" />
+                <Button fx:id="undoButton" disable="true" onAction="#onUndoButtonClick" text="↶ 撤销" style="-fx-padding: 8 15;" />
+                <Button fx:id="redoButton" disable="true" onAction="#onRedoButtonClick" text="↷ 重做" style="-fx-padding: 8 15;" />
+                <Separator orientation="VERTICAL" />
+                <Button fx:id="colorizeButton" disable="true" onAction="#onColorizeButtonClick" text="✨ AI着色" style="-fx-padding: 8 15; -fx-text-fill: #FF6B6B; -fx-font-weight: bold;" />
+                <Separator orientation="VERTICAL" />
+                <Button fx:id="exportButton" disable="true" onAction="#onExportButtonClick" text="💾 导出" style="-fx-padding: 8 15;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="statusLabel" text="就绪" style="-fx-text-fill: white; -fx-font-size: 12;" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- 中间内容区 -->
+    <center>
+        <HBox spacing="0" style="-fx-background-color: #FFFFFF;">
+            <!-- 左侧：原始图 + AI着色结果 -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-padding: 15; -fx-background-color: #F5F7FA;">
+                <Label text="📄 原始线稿" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" style="-fx-background-color: #FFFFFF;">
+                    <ImageView fx:id="originalImageView" preserveRatio="true" smooth="true" />
+                </ScrollPane>
+
+                <Separator />
+
+                <Label text="✨ AI着色结果" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" style="-fx-background-color: #FFFFFF;">
+                    <ImageView fx:id="colorizedImageView" preserveRatio="true" smooth="true" />
+                </ScrollPane>
+            </VBox>
+
+            <!-- 分隔线 -->
+            <Separator orientation="VERTICAL" style="-fx-padding: 0;" />
+
+            <!-- 右侧：控制面板 -->
+            <ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="320" minWidth="280" maxWidth="420" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA;">
+                <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #F5F7FA;">
+
+                    <!-- 笔刷工具 (仅在有画布时显示) -->
+                    <VBox spacing="10" style="-fx-padding: 12; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                        <Label text="🎨 编辑工具" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                        <Button fx:id="brushButton" onAction="#onBrushButtonClick" text="🖌️ 画笔" prefWidth="280" style="-fx-padding: 8 15;" />
+                        <Button fx:id="eraserButton" onAction="#onEraserButtonClick" text="🧹 橡皮" prefWidth="280" style="-fx-padding: 8 15;" />
+                        <Button fx:id="clearCanvasButton" onAction="#onClearCanvasButtonClick" text="🗑️ 清空编辑" prefWidth="280" style="-fx-padding: 8 15;" />
+                    </VBox>
+
+                    <!-- 颜色选择 -->
+                    <VBox spacing="8" style="-fx-padding: 12; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                        <Label text="🎨 颜色" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                        <ColorPicker fx:id="colorPickerButton" style="-fx-padding: 5;" />
+                        <Label fx:id="colorHexLabel" text="#000000" style="-fx-text-alignment: center; -fx-font-family: monospace; -fx-font-size: 11;" />
+                    </VBox>
+
+                    <!-- 笔刷参数 -->
+                    <VBox spacing="8" style="-fx-padding: 12; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                        <Label text="🖌️ 笔刷参数" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+
+                        <VBox spacing="5">
+                            <Label text="大小" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="brushSizeSlider" min="1" max="100" value="20" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="brushSizeLabel" text="20" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="硬度" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="brushHardnessSlider" min="0" max="100" value="50" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="brushHardnessLabel" text="50" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="透明度" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="opacitySlider" min="0" max="100" value="100" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="opacityLabel" text="100" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- 图像调整 -->
+                    <VBox spacing="8" style="-fx-padding: 12; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                        <Label text="⚡ 图像调整" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+
+                        <VBox spacing="5">
+                            <Label text="亮度" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="brightnessSlider" min="0.3" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="brightnessLabel" text="1.0" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="对比度" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="contrastSlider" min="0.3" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="contrastLabel" text="1.0" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="饱和度" style="-fx-font-size: 11;" />
+                            <HBox spacing="8">
+                                <Slider fx:id="saturationSlider" min="0.0" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="saturationLabel" text="1.0" minWidth="40" style="-fx-font-size: 11;" />
+                            </HBox>
+                        </VBox>
+
+                        <Button text="🔄 重置调整" onAction="#onResetAdjustmentsButtonClick" style="-fx-padding: 6 12;" />
+                    </VBox>
+
+                    <!-- 信息面板 -->
+                    <VBox spacing="8" style="-fx-padding: 12; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                        <Label text="📋 信息" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                        <Label fx:id="mousePositionLabel" text="坐标: -" style="-fx-font-family: monospace; -fx-font-size: 10;" />
+                        <TextArea fx:id="logArea" editable="false" wrapText="true" prefRowCount="8" style="-fx-font-size: 10; -fx-control-inner-background: #F9F9F9;" />
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS" />
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </center>
+
+    <!-- 底部进度条 -->
+    <bottom>
+        <VBox style="-fx-padding: 8; -fx-background-color: #E8F4F8;">
+            <ProgressBar fx:id="progressBar" prefHeight="20" visible="false" />
+        </VBox>
+    </bottom>
+
+</BorderPane>
