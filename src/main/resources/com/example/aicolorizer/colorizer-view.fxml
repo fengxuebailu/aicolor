@@ -39,78 +39,86 @@
     <!-- 主内容区域 -->
     <HBox spacing="0.0" VBox.vgrow="ALWAYS">
         <!-- 左侧工具面板 -->
-        <VBox prefWidth="280" minWidth="220" maxWidth="350" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA; -fx-border-width: 0 1 0 0; -fx-border-color: #D0E8F2;">
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: #F5F7FA;">
-                <VBox spacing="10" style="-fx-padding: 10;">
-                    <!-- 绘图工具 -->
-                    <TitledPane text="🎨 工具" expanded="true" collapsible="true" minWidth="250">
-                        <VBox spacing="8" style="-fx-padding: 10;">
-                            <Button fx:id="brushButton" onAction="#onBrushButtonClick" text="🖌️ 画笔" prefWidth="240" />
-                            <Button fx:id="eraserButton" onAction="#onEraserButtonClick" text="🧹 橡皮" prefWidth="240" />
-                            <Button fx:id="clearCanvasButton" onAction="#onClearCanvasButtonClick" text="🗑️ 清空" prefWidth="240" />
-                        </VBox>
-                    </TitledPane>
-
-                    <!-- 颜色 -->
-                    <TitledPane text="🎨 颜色" expanded="true" collapsible="true" minWidth="250">
-                        <VBox spacing="8" style="-fx-padding: 10;">
-                            <ColorPicker fx:id="colorPickerButton" prefWidth="240" />
-                            <Label fx:id="colorHexLabel" text="#000000" style="-fx-text-alignment: center;" />
-                        </VBox>
-                    </TitledPane>
-
-                    <!-- 笔刷参数 -->
-                    <TitledPane text="🖌️ 参数" expanded="true" collapsible="true" minWidth="250">
-                        <VBox spacing="8" style="-fx-padding: 10;">
-                            <Label text="大小" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="brushSizeSlider" min="1" max="300" value="20" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="brushSizeLabel" text="20px" minWidth="50" />
-                            </HBox>
-
-                            <Label text="硬度" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="brushHardnessSlider" min="0" max="100" value="50" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="brushHardnessLabel" text="50%" minWidth="50" />
-                            </HBox>
-
-                            <Label text="流量" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="opacitySlider" min="0" max="100" value="100" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="opacityLabel" text="100%" minWidth="50" />
-                            </HBox>
-                        </VBox>
-                    </TitledPane>
-
-                    <!-- 调整 -->
-                    <TitledPane text="🎨 调整" expanded="false" collapsible="true" minWidth="250">
-                        <VBox spacing="8" style="-fx-padding: 10;">
-                            <Label text="亮度" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="brightnessSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="brightnessLabel" text="1.00" minWidth="50" />
-                            </HBox>
-
-                            <Label text="对比度" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="contrastSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="contrastLabel" text="1.00" minWidth="50" />
-                            </HBox>
-
-                            <Label text="饱和度" style="-fx-font-weight: bold;" />
-                            <HBox spacing="5">
-                                <Slider fx:id="saturationSlider" min="0.0" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
-                                <Label fx:id="saturationLabel" text="1.00" minWidth="50" />
-                            </HBox>
-
-                            <Button text="🔄 重置" onAction="#onResetAdjustmentsButtonClick" />
-                        </VBox>
-                    </TitledPane>
-
-                    <Region VBox.vgrow="ALWAYS" />
+        <ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="280" minWidth="220" maxWidth="380" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA; -fx-border-width: 0 1 0 0; -fx-border-color: #D0E8F2;">
+            <VBox spacing="12" style="-fx-padding: 15; -fx-background-color: #F5F7FA;">
+                <!-- 绘图工具 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                    <Label text="🎨 工具" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                    <Button fx:id="brushButton" onAction="#onBrushButtonClick" text="🖌️ 画笔" style="-fx-padding: 8 15; -fx-font-size: 12;" />
+                    <Button fx:id="eraserButton" onAction="#onEraserButtonClick" text="🧹 橡皮" style="-fx-padding: 8 15; -fx-font-size: 12;" />
+                    <Button fx:id="clearCanvasButton" onAction="#onClearCanvasButtonClick" text="🗑️ 清空" style="-fx-padding: 8 15; -fx-font-size: 12;" />
                 </VBox>
-            </ScrollPane>
-        </VBox>
+
+                <!-- 颜色 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                    <Label text="🎨 颜色" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                    <ColorPicker fx:id="colorPickerButton" style="-fx-padding: 5;" />
+                    <Label fx:id="colorHexLabel" text="#000000" style="-fx-text-alignment: center; -fx-font-family: monospace;" />
+                </VBox>
+
+                <!-- 笔刷参数 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                    <Label text="🖌️ 参数" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+
+                    <VBox spacing="5">
+                        <Label text="大小" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="brushSizeSlider" min="1" max="300" value="20" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brushSizeLabel" text="20px" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="硬度" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="brushHardnessSlider" min="0" max="100" value="50" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brushHardnessLabel" text="50%" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="流量" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="opacitySlider" min="0" max="100" value="100" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="opacityLabel" text="100%" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- 调整 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                    <Label text="🎨 调整" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+
+                    <VBox spacing="5">
+                        <Label text="亮度" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="brightnessSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="brightnessLabel" text="1.00" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="对比度" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="contrastSlider" min="0.5" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="contrastLabel" text="1.00" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="饱和度" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <HBox spacing="8">
+                            <Slider fx:id="saturationSlider" min="0.0" max="2.0" value="1.0" HBox.hgrow="ALWAYS" />
+                            <Label fx:id="saturationLabel" text="1.00" minWidth="45" style="-fx-font-size: 11;" />
+                        </HBox>
+                    </VBox>
+
+                    <Button text="🔄 重置" onAction="#onResetAdjustmentsButtonClick" style="-fx-padding: 8 15; -fx-font-size: 11;" />
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+            </VBox>
+        </ScrollPane>
 
         <!-- 中间画布区域 -->
         <VBox spacing="0" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
@@ -147,26 +155,26 @@
         </VBox>
 
         <!-- 右侧信息面板 -->
-        <VBox prefWidth="280" minWidth="200" maxWidth="350" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA; -fx-border-width: 0 0 0 1; -fx-border-color: #D0E8F2;">
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: #F5F7FA;">
-                <VBox spacing="10" style="-fx-padding: 10;">
-                    <!-- 信息 -->
-                    <TitledPane text="ℹ️ 信息" expanded="true" collapsible="true" minWidth="250">
-                        <VBox spacing="6" style="-fx-padding: 10;">
-                            <Label text="坐标" style="-fx-font-weight: bold;" />
-                            <Label fx:id="mousePositionLabel" text="X: 0, Y: 0" />
-                        </VBox>
-                    </TitledPane>
-
-                    <!-- 日志 -->
-                    <TitledPane text="📋 日志" expanded="true" collapsible="true" minWidth="250">
-                        <TextArea fx:id="logArea" editable="false" prefHeight="200" wrapText="true" style="-fx-font-size: 10;" />
-                    </TitledPane>
-
-                    <Region VBox.vgrow="ALWAYS" />
+        <ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="280" minWidth="200" maxWidth="380" HBox.hgrow="NEVER" style="-fx-background-color: #F5F7FA; -fx-border-width: 0 0 0 1; -fx-border-color: #D0E8F2;">
+            <VBox spacing="12" style="-fx-padding: 15; -fx-background-color: #F5F7FA;">
+                <!-- 信息 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF;">
+                    <Label text="ℹ️ 信息" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                    <VBox spacing="5">
+                        <Label text="坐标" style="-fx-font-weight: bold; -fx-font-size: 11;" />
+                        <Label fx:id="mousePositionLabel" text="X: 0, Y: 0" style="-fx-font-family: monospace; -fx-font-size: 11;" />
+                    </VBox>
                 </VBox>
-            </ScrollPane>
-        </VBox>
+
+                <!-- 日志 -->
+                <VBox spacing="8" style="-fx-padding: 10; -fx-border-color: #D0E8F2; -fx-border-width: 1; -fx-background-color: #FFFFFF; -fx-grow: ALWAYS;" VBox.vgrow="ALWAYS">
+                    <Label text="📋 日志" style="-fx-font-weight: bold; -fx-font-size: 13;" />
+                    <TextArea fx:id="logArea" editable="false" wrapText="true" style="-fx-font-size: 10; -fx-control-inner-background: #F9F9F9;" VBox.vgrow="ALWAYS" />
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+            </VBox>
+        </ScrollPane>
     </HBox>
 
 </VBox>
