@@ -98,6 +98,19 @@
                             <noHeaderFiles>true</noHeaderFiles>
                         </configuration>
                     </execution>
+                    <execution>
+                        <!-- Drawing app configuration for running with: mvn javafx:run@drawing -->
+                        <id>drawing</id>
+                        <configuration>
+                            <mainClass>com.example.aicolorizer.DrawingApplication</mainClass>
+                            <launcher>drawing</launcher>
+                            <jlinkZipName>drawing</jlinkZipName>
+                            <jlinkImageName>drawing</jlinkImageName>
+                            <noManPages>true</noManPages>
+                            <stripDebug>true</stripDebug>
+                            <noHeaderFiles>true</noHeaderFiles>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>
